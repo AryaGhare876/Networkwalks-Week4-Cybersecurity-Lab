@@ -1,226 +1,362 @@
 # Networkwalks-Week4-Cybersecurity-Lab
-# Mediroza General Hospital – Penetration Testing
+# Mediroza General Hospital – Web Application Penetration Testing
 
-**Ethical Hacking | Week 4 | Batch B084**
+<p align="center">
 
-## Project Overview
+**NetworkWalks | Cybersecurity Internship | Week 4**
 
-This project documents an educational penetration-testing assessment of the Mediroza General Hospital web application. The objective was to identify security vulnerabilities, understand their impact, perform the assigned security-testing activities, and document suitable remediation measures.
+**Ethical Hacking & Black-Box Security Assessment**
 
-The practical was completed in four milestones:
+</p>
+
+---
+
+## 1. Executive Summary
+
+This repository documents the Week 4 cybersecurity practical conducted as part of the NetworkWalks Cybersecurity Programme.
+
+The objective of this exercise was to perform an authorised penetration-testing assessment of the Mediroza General Hospital training web application, identify security weaknesses, analyse exposed information, and document appropriate remediation measures.
+
+The assessment was completed through four major milestones:
 
 1. Initial Access
 2. Crack the Encryption
 3. Deep Reconnaissance
 4. Penetration Testing Report
 
-## Tools and Technologies
+The exercise demonstrated how weaknesses in authentication, document security, metadata handling, and backup protection can combine to expose sensitive information.
 
-- Kali Linux
-- VMware Workstation
-- Web Browser
-- cURL
-- wget
-- qpdf
-- ExifTool
-- Wordlist-based password auditing
+**Assessment Target:** Mediroza General Hospital (Training Environment)  
+**Assessment Type:** Educational Black-Box Penetration Testing  
+**Module:** Ethical Hacking / Cybersecurity  
+**Programme:** NetworkWalks  
+**Week:** 4  
+**Purpose:** Learning and authorised security assessment
+
+> **Disclaimer:** This repository documents a fictional cybersecurity training exercise. All activities were performed within the assigned educational environment and authorised scope.
 
 ---
 
-# Milestone 1 – Initial Access
+## 2. Assessment Objectives
 
-The first milestone focused on reconnaissance and examining the hospital's patient portal.
+The primary objectives of this practical were:
 
-### 1.1 Patient Portal Login Page
+- Examine the patient portal and understand its authentication mechanism.
+- Identify weaknesses in the login functionality.
+- Access the assigned training reports through the demonstrated vulnerability.
+- Analyse password-protected PDF documents.
+- Understand PDF hash extraction and wordlist-based password auditing.
+- Investigate document metadata for additional information.
+- Identify exposed database backup material.
+- Analyse the security implications of information disclosure.
+- Prepare a penetration-testing report with suitable remediation recommendations.
 
-The patient login page was identified and opened in the browser.
+---
+
+## 3. Tools and Technologies
+
+| Tool | Purpose |
+|---|---|
+| Kali Linux | Penetration-testing environment |
+| VMware Workstation | Virtual machine environment |
+| Web Browser | Accessing and examining the training application |
+| cURL | HTTP request and response analysis |
+| wget | Downloading assigned exercise files |
+| qpdf | PDF decryption and document processing |
+| ExifTool | Extracting PDF metadata |
+| Wordlists | Password-strength assessment |
+| NetworkWalks Password Cracker | Password auditing of exercise PDFs |
+| John the Ripper (JTR) | Wordlist-based password auditing |
+
+---
+
+## 4. Methodology
+
+The practical followed a structured penetration-testing workflow.
+
+| Phase | Activity |
+|---|---|
+| 1 | Initial application access and authentication testing |
+| 2 | PDF password assessment and document decryption |
+| 3 | Metadata examination and database backup investigation |
+| 4 | Vulnerability documentation and remediation planning |
+
+Each milestone built upon the findings of the previous milestone.
+
+---
+
+# 5. Practical Implementation
+
+## Milestone 1 – Initial Access
+
+**Objective:** Examine the Mediroza General Hospital patient portal and identify authentication weaknesses.
+
+### 5.1 Patient Portal Login Page
+
+The patient portal login page was accessed through the web browser. The login interface was examined to understand the authentication process.
+
+**Evidence – Login Page**
 
 ![Patient Login Page](Week4-SS/LoginPage.png)
 
-### 1.2 Testing the Login Form
+### 5.2 Testing the Login Functionality
 
-The login form was tested using the inputs shown below. Different responses helped identify weaknesses in the authentication process, including username enumeration and SQL injection.
+Different inputs were tested against the login form to observe its behaviour.
 
-![Login Form Testing](Week4-SS/SigningIn.png)
+The responses helped identify weaknesses in the authentication mechanism, including username enumeration and SQL injection.
 
-### 1.3 Successful Access to the Patient Portal
+### 5.3 Successful Portal Access
 
-After demonstrating the authentication vulnerability in the authorised lab, the patient portal became accessible. It displayed three encrypted pathology reports.
+After demonstrating the authentication vulnerability within the authorised training environment, access to the patient portal was obtained.
 
-![Three Patient Reports](Week4-SS/3Pdf.png)
+The portal displayed three encrypted pathology reports.
 
-**Key observations:**
-- The application revealed information through different login responses.
-- SQL error messages exposed database query information.
-- The authentication weakness allowed access to the patient reports in the lab.
+**Evidence – Portal Access**
+
+![Signing In](Week4-SS/SigningIn.png)
+
+**Evidence – Three PDF Reports**
+
+![Three PDF Reports](Week4-SS/3Pdf.png)
+
+### Key Observations
+
+- Different login responses can reveal information about valid usernames.
+- Database error messages can expose implementation details.
+- Improperly handled SQL queries can compromise authentication.
+- Protected resources may become accessible when authentication controls are bypassed.
 
 ---
 
-# Milestone 2 – Crack the Encryption
+## Milestone 2 – Crack the Encryption
 
-The second milestone focused on evaluating the password protection of the three downloaded PDF reports.
+**Objective:** Evaluate the password protection of the three assigned PDF reports.
 
-PDF hashes were extracted and tested using the Networkwalks Password Cracker.
+The downloaded PDF files were examined by extracting their password hashes and performing wordlist-based password auditing.
 
-### 2.1 Patient Report 1
+### 5.4 Patient Report 1
 
-The password for the first PDF was successfully identified using the built-in wordlist.
+The first PDF report was successfully assessed using the built-in NetworkWalks Password Cracker.
 
-**Password cracking result:**
+**Password Assessment**
 
 ![PDF 1 Password](Week4-SS/pdf1password.png)
 
-**Cracking output:**
+**Evidence – Successful Output**
 
 ![PDF 1 Output](Week4-SS/pdf1output.png)
 
-### 2.2 Patient Report 2
+### 5.5 Patient Report 2
 
-The second PDF was also successfully cracked using the built-in wordlist.
+The second PDF report was also successfully assessed using the available wordlist.
 
-**Password cracking result:**
+**Password Assessment**
 
 ![PDF 2 Password](Week4-SS/pdf2password.png)
 
-**Cracking output:**
+**Evidence – Successful Output**
 
 ![PDF 2 Output](Week4-SS/pdf2output.png)
 
-### 2.3 Patient Report 3 – Initial Wordlist Failure
+### 5.6 Patient Report 3 – Initial Attempt Failure
 
-The third PDF could not be cracked using the default built-in wordlist. The tool exhausted the available passwords without finding a match.
+The third PDF could not be accessed using the default built-in wordlist.
 
-![PDF 3 Initial Failure](Week4-SS/pdf3failure.png)
+The available password combinations were exhausted without finding a match.
 
-### 2.4 Using a Larger JTR Wordlist
+**Evidence – Initial Failure**
 
-A larger instructor-provided JTR wordlist was then used. This time, the password was successfully identified.
+![PDF 3 Failure](Week4-SS/pdf3failure.png)
 
-**Password cracking result:**
+### 5.7 Using a Larger JTR Wordlist
+
+A larger instructor-provided John the Ripper wordlist was used for further password auditing.
+
+This attempt successfully identified the password.
+
+**Evidence – Password Assessment**
 
 ![PDF 3 Password](Week4-SS/pdf3password.png)
 
-**Cracking output:**
+**Evidence – Successful Output**
 
 ![PDF 3 Output](Week4-SS/pdf3output.png)
 
-### 2.5 Decrypting the Third PDF Using qpdf
+### 5.8 PDF Decryption Using qpdf
 
-After recovering the password, qpdf was installed in Kali Linux and used to create an unlocked copy of the third PDF.
+After recovering the password, qpdf was used in Kali Linux to generate an unlocked copy of the third PDF report.
 
-The command used was:
+Command used:
 
 ```bash
 qpdf --password='<recovered-password>' --decrypt patient_report_3.pdf report3_open.pdf
 ```
 
-![qpdf Installation and Decryption](Week4-SS/SS1.png)
+### Key Observations
 
-**Key learning:** A password-protected PDF is not necessarily secure if it uses a weak or predictable password. A larger wordlist may identify passwords that are absent from a smaller one.
+- Password-protected documents can be vulnerable to offline password auditing.
+- Small wordlists may not contain every possible password.
+- Larger wordlists can improve password recovery attempts.
+- qpdf can process password-protected PDF documents when the correct password is available.
+
+**Learning Outcome:** Understood PDF hash extraction, wordlist-based password auditing, and PDF decryption.
 
 ---
 
-# Milestone 3 – Deep Reconnaissance
+## Milestone 3 – Deep Reconnaissance
 
-The third milestone focused on extracting metadata from the unlocked PDF and connecting the discovered information with the earlier reconnaissance results.
+**Objective:** Examine the decrypted PDF report, extract metadata, and investigate additional information exposed through the training application.
 
-### 3.1 PDF Metadata Analysis Using ExifTool
+### 5.9 PDF Metadata Analysis Using ExifTool
 
-ExifTool was used to inspect the metadata of `report3_open.pdf`.
+ExifTool was used to examine the metadata of the decrypted PDF document.
 
-The metadata contained:
-- An author field.
-- A comment referring to a database backup stored in the `/old` directory.
-- Information about the PDF creator and reporting software.
+The metadata contained useful information, including:
 
-This provided an important clue for further investigation.
+- Author information.
+- A comment referring to database backup material.
+- PDF creator and reporting software details.
 
-### 3.2 Identifying the Exposed Database Backup
+This information provided clues for further investigation.
 
-The metadata clue was correlated with the `/old/` path previously identified in `robots.txt`.
+**Supporting Evidence 1**
 
-The old directory contained an exposed SQL database backup named:
+![Deep Reconnaissance Evidence 1](Week4-SS/SS1.png)
+
+**Supporting Evidence 2**
+
+![Deep Reconnaissance Evidence 2](Week4-SS/SS2.png)
+
+### 5.10 Identifying the Exposed Database Backup
+
+The metadata clue was correlated with the previously identified `/old/` directory mentioned in `robots.txt`.
+
+The directory contained an exposed SQL database backup named:
 
 `mediroza_db_backup_2019.sql`
 
-The backup was downloaded during the lab exercise.
+The backup was downloaded as part of the assigned exercise.
 
-![Metadata Analysis and SQL Backup Download](Week4-SS/SS2.png)
+### 5.11 Analysing the SQL Database
 
-### 3.3 Analysing the SQL Database
+The SQL backup was examined to understand the information stored within the database.
 
-The SQL backup contained database records, including staff and shareholder tables. The data was examined to understand the information exposed through the publicly accessible backup.
+The analysis identified records associated with staff and shareholders.
 
-**Staff Details**
+**Evidence – Staff Details**
 
 ![Staff Details](Week4-SS/StaffDetails.png)
 
-**Shareholder Details**
+**Evidence – Shareholder Details**
 
 ![Shareholder Details](Week4-SS/Shareholders.png)
 
-### 3.4 Connecting the Metadata Clue
+### Key Observations
 
-The author information extracted from the PDF metadata was correlated with the relevant IT administrator record in the lab's staff data.
+- PDF metadata can reveal information that is not visible in the document itself.
+- Information from one assessment phase can help guide further investigation.
+- Exposed directories may reveal files that should not be publicly accessible.
+- Publicly accessible database backups can result in sensitive information disclosure.
+- Metadata and backup security are important parts of information security.
 
-This connected the PDF metadata clue with the exposed backup directory and completed the reconnaissance trail described in the project solution.
-
-**Key observations:**
-- PDF metadata can unintentionally reveal internal information.
-- Directory listing can expose files that should not be publicly accessible.
-- Database backups stored in public directories can expose confidential information.
-- Information discovered during one testing phase can help investigate another vulnerability.
+**Learning Outcome:** Understood metadata extraction, information correlation, directory exposure, and database backup security.
 
 ---
 
-# Milestone 4 – Penetration Testing Report
+## Milestone 4 – Penetration Testing Report
 
-The final milestone involved consolidating the vulnerabilities discovered during the assessment and identifying their potential impact.
+**Objective:** Consolidate the identified vulnerabilities, assess their potential impact, and recommend appropriate security measures.
 
-## Findings Summary
+### 5.12 Vulnerability Assessment Summary
 
-| No. | Vulnerability | Affected Location | Risk |
-|---:|---|---|---|
-| 1 | Username Enumeration | `patient/login.php` | Medium |
-| 2 | SQL Injection Login Bypass | `patient/login.php` | Critical |
-| 3 | Encrypted PDF Access Following Login Bypass | `patient/reports/` | High |
-| 4 | Weak PDF Passwords | Patient PDF Reports | High |
-| 5 | Sensitive PDF Metadata Exposure | `patient_report_3.pdf` | Medium |
-| 6 | Exposed Backup Directory and Directory Listing | `/old/` | Critical |
-| 7 | Confidential Database Information Exposure | SQL Backup File | Critical |
+The following security weaknesses were identified during the training exercise.
 
-## Recommended Remediation
+| No. | Identified Vulnerability | Risk Level |
+|---|---|---|
+| 1 | Username Enumeration | Medium |
+| 2 | SQL Injection Login Bypass | Critical |
+| 3 | Encrypted PDF Access Following Login Bypass | High |
+| 4 | Weak PDF Passwords | High |
+| 5 | Sensitive PDF Metadata Exposure | Medium |
+| 6 | Exposed Backup Directory and Directory Listing | Critical |
+| 7 | Confidential Database Information Exposure | Critical |
 
-| Vulnerability | Recommended Solution |
+### 5.13 Security Findings and Impact
+
+**1. Username Enumeration**
+
+- **Risk:** Medium
+- **Impact:** Different authentication responses may help attackers identify valid usernames.
+- **Recommendation:** Use generic authentication error messages for invalid usernames and passwords.
+
+**2. SQL Injection Login Bypass**
+
+- **Risk:** Critical
+- **Impact:** Improper SQL query handling can allow authentication controls to be bypassed.
+- **Recommendation:** Implement parameterised queries, prepared statements, and proper server-side input validation.
+
+**3. Encrypted PDF Access Following Login Bypass**
+
+- **Risk:** High
+- **Impact:** Unauthorised access to the patient portal may expose protected reports.
+- **Recommendation:** Store sensitive documents securely and enforce server-side authorisation for every document request.
+
+**4. Weak PDF Passwords**
+
+- **Risk:** High
+- **Impact:** Weak passwords may be recovered through offline wordlist-based attacks.
+- **Recommendation:** Use strong, unique passwords and appropriate encryption.
+
+**5. Sensitive PDF Metadata Exposure**
+
+- **Risk:** Medium
+- **Impact:** Metadata may reveal internal information and provide clues for further investigation.
+- **Recommendation:** Remove unnecessary metadata and embedded comments before distributing documents.
+
+**6. Exposed Backup Directory and Directory Listing**
+
+- **Risk:** Critical
+- **Impact:** Publicly accessible directories may expose files that should remain private.
+- **Recommendation:** Disable directory listing and restrict access to sensitive directories.
+
+**7. Confidential Database Information Exposure**
+
+- **Risk:** Critical
+- **Impact:** Exposed SQL backups may disclose confidential staff, shareholder, and other database information.
+- **Recommendation:** Store database backups outside the public web root and enforce access controls.
+
+### 5.14 Remediation Priorities
+
+| Priority | Recommended Action |
 |---|---|
-| Username Enumeration | Display the same error message for invalid usernames and passwords. |
-| SQL Injection | Use prepared statements and parameterised queries. |
-| PDF Access Control | Store sensitive PDFs outside the public web root and enforce access controls. |
-| Weak PDF Passwords | Use strong, unique passwords and appropriate encryption. |
-| Metadata Exposure | Remove unnecessary metadata before distributing documents. |
-| Directory Listing | Disable directory listing on web server directories. |
-| Exposed Database Backup | Remove backups from public directories and restrict access to authorised users. |
+| Immediate | Fix SQL injection vulnerabilities using prepared statements. |
+| Immediate | Remove exposed database backups from public directories. |
+| High | Enforce proper authentication and authorisation checks. |
+| High | Strengthen PDF password protection. |
+| Medium | Remove unnecessary document metadata. |
+| Medium | Disable directory listing and restrict sensitive resources. |
 
 ---
 
-# Key Learnings
+## 6. Key Learnings
 
-Through this practical, I gained hands-on experience with:
+Through this practical, I gained hands-on experience in:
 
-- Web reconnaissance using `robots.txt`.
-- Identifying username enumeration.
-- Understanding SQL injection and authentication bypass.
-- PDF hash extraction and wordlist-based password auditing.
-- Using different wordlists when an initial attempt fails.
-- Decrypting password-protected PDFs using qpdf.
+- Understanding web application authentication mechanisms.
+- Identifying username enumeration and SQL injection vulnerabilities.
+- Understanding authentication bypass.
+- Extracting PDF password hashes.
+- Performing wordlist-based password auditing.
+- Using different wordlists for password recovery.
+- Decrypting password-protected PDF files using qpdf.
 - Extracting document metadata using ExifTool.
-- Identifying exposed database backups.
-- Understanding information disclosure vulnerabilities.
-- Preparing vulnerability findings and remediation recommendations.
+- Investigating exposed directories and database backups.
+- Understanding sensitive information disclosure.
+- Preparing vulnerability reports and remediation recommendations.
 
 ---
 
-# Repository Structure
+## 7. Repository Structure
 
 ```text
 Networkwalks-Week4-Cybersecurity-Lab/
@@ -228,16 +364,21 @@ Networkwalks-Week4-Cybersecurity-Lab/
 ├── README.md
 │
 └── Week4-SS/
+    │
     ├── LoginPage.png
     ├── SigningIn.png
     ├── 3Pdf.png
+    │
     ├── pdf1password.png
     ├── pdf1output.png
+    │
     ├── pdf2password.png
     ├── pdf2output.png
+    │
     ├── pdf3failure.png
     ├── pdf3password.png
     ├── pdf3output.png
+    │
     ├── SS1.png
     ├── SS2.png
     ├── StaffDetails.png
@@ -246,18 +387,30 @@ Networkwalks-Week4-Cybersecurity-Lab/
 
 ---
 
-# Conclusion
+## 8. Conclusion
 
-The Mediroza penetration-testing exercise demonstrated how multiple security weaknesses can combine to create serious risks for a web application.
+The NetworkWalks Week 4 penetration-testing exercise provided practical exposure to identifying and understanding security vulnerabilities in a web application.
 
-Starting with basic reconnaissance, the assessment progressed through authentication testing, PDF password auditing, metadata inspection and database backup analysis. The findings highlighted the importance of secure authentication, parameterised queries, strong encryption, careful metadata handling and proper backup protection.
+The assessment progressed from initial portal access and authentication testing to PDF password auditing, metadata extraction, and investigation of exposed database backup material.
 
-This practical strengthened my understanding of penetration-testing methodology and the importance of identifying, documenting and remediating security vulnerabilities.
+The exercise demonstrated how individual security weaknesses can combine to create larger security risks. It also highlighted the importance of secure authentication, strong document protection, careful metadata handling, and proper backup management.
+
+Overall, this practical strengthened my understanding of ethical hacking, black-box penetration testing, vulnerability assessment, and security remediation.
 
 ---
 
+## 9. Ethical Considerations
+
+All activities documented in this repository relate to the assigned educational training environment.
+
+- Testing was limited to the authorised exercise scope.
+- No unrelated systems were targeted.
+- Sensitive information should be redacted before public sharing.
+- Recovered passwords, credentials, and confidential database records should not be published.
+
 **Project:** Mediroza General Hospital – Penetration Testing  
+**Programme:** NetworkWalks Cybersecurity Programme  
 **Module:** Ethical Hacking / Cybersecurity  
-**Batch:** B084 
 **Practical:** Week 4  
-**Purpose:** Educational and authorised security assessment
+**Assessment:** Four Milestones  
+**Repository Purpose:** Educational Documentation
